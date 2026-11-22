@@ -199,3 +199,26 @@ Add these at your registrar:
 | Jun 10–13 | Smoke testing on prod URL | Both |
 | Jun 14 | Flip Stripe to live keys | You |
 | **Jun 15** | 🚀 **Launch** | Both |
+
+---
+
+## 🔲 DEFERRED — Known Issues (address later, not now)
+
+### 1. Inconsistent environment variable names in `/api/` routes
+The serverless functions in `api/` read the same concept under multiple different names, so a variable set correctly in Vercel under one name can still read as `undefined` at runtime.
+
+Observed in `api/`:
+- Supabase URL: `SUPABASE_URL`, `VITE_SUPABASE_URL`
+- Service role key: `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SERVICE_KEY`
+- Site URL: `SITE_URL`, `VITE_SITE_URL`, `NEXT_PUBLIC_SITE_URL` (the last is a Next.js convention and does not belong in a Vite app)
+
+**Fix when picked up:** pick one canonical name per concept (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_URL`), replace every reference across `api/`, and set exactly those names in Vercel. Note that `VITE_*` vars are inlined at build time for the frontend and are not available to Node serverless functions the same way — server routes should use non-prefixed names.
+
+- [ ] Normalize to `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `SITE_URL`
+- [ ] Confirm the matching names exist in Vercel for Production scope
+
+### 2. Vercel project is not linked in the repo
+No `.vercel` directory is committed, so the project is linked through the Vercel dashboard only. Project name, team, domains, and env vars are not visible from the codebase — check them at vercel.com.
+
+### 3. Base44 published version is stale
+`rentalworld.base44.app` was last published 2026-06-03 and does not reflect current code. This URL is not part of the production path (Vercel is).
