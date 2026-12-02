@@ -230,3 +230,29 @@ The Excel export (`/excel-export`) already reads Supabase directly and is unaffe
 
 ### 4. Base44 published version is stale
 `rentalworld.base44.app` was last published 2026-06-03 and does not reflect current code. This URL is not part of the production path (Vercel is).
+
+---
+
+## 🔁 PLANNED — Re-run the CPro conversion with fresh data
+
+The extracted CPro data is now roughly a year old, so the conversion has to be redone against current files from the owner.
+
+**Blocker to clear first:** every extractor component calls `base44.functions.invoke(...)`, which resolves to `/api/<functionName>` in this build. None of those routes exist in `api/` — only the six tenant/waitlist routes do. So the extractor buttons currently 404 against Vercel. The logic exists in `base44/functions/`, but it is unreachable from the Vercel build.
+
+Routes the extractors need:
+- `extractCproRecords` (contacts, chunked)
+- `extractInvByOffsets` (inventory, offset-seek)
+- `streamParseDbf` (generic chunked DBF)
+- `extractTpsContacts` (TPS contacts)
+- `extractCuauxCatalog` (CUAUX catalog)
+- plus `probeRecordLayout` / `analyzeDbfFields` for re-probing layout drift
+
+**Sequence for the re-run:**
+- [ ] Port the extractor routes to `api/` (Node, service role key, chunked base64 in)
+- [ ] Get fresh DBF files from the owner
+- [ ] Re-probe the layouts — a year of activity may have added fields or changed record length
+- [ ] Clear stale rows from `inventory_items` / `cpro_contacts` (scoped by `migration_session_id`, or truncate)
+- [ ] Re-run extraction and confirm counts
+- [ ] Export via `/excel-export` for delivery
+
+**Note:** the Excel export already reads Supabase directly, so it needs no changes for the re-run.
