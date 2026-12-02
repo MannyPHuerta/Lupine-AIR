@@ -70,6 +70,7 @@ import EmployeeProfileManager from "./pages/EmployeeProfileManager";
 import LaundryDashboard from "./pages/LaundryDashboard";
 import AppLayout from "./components/AppLayout";
 import InventoryExport from "./pages/InventoryExport";
+import ExcelExport from "./pages/ExcelExport";
 import EquipmentSpecsEditor from "./pages/EquipmentSpecsEditor";
 import RentalAgreementManager from "./pages/RentalAgreementManager";
 import LoyaltyManager from "./pages/LoyaltyManager";
@@ -192,6 +193,7 @@ const AuthenticatedApp = () => {
         <Route path="/history" element={<ReportHistory />} />
         <Route path="/inspection-queue" element={<InspectionQueue />} />
         <Route path="/inventory-export" element={<InventoryExport />} />
+        <Route path="/excel-export" element={<ExcelExport />} />
         <Route path="/inventory-health" element={<InventoryHealth />} />
         <Route path="/laundry" element={<LaundryDashboard />} />
         <Route path="/laundry-report" element={<LaundryReport />} />

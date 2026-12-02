@@ -220,5 +220,13 @@ Observed in `api/`:
 ### 2. Vercel project is not linked in the repo
 No `.vercel` directory is committed, so the project is linked through the Vercel dashboard only. Project name, team, domains, and env vars are not visible from the codebase — check them at vercel.com.
 
-### 3. Base44 published version is stale
+### 3. Port the CPro extractors to Vercel before customer-facing use
+The DBF extraction pipeline (`extractCproRecords`, `extractInvByOffsets`, `extractTpsContacts`, `extractCuauxCatalog`, `probeRecordLayout`, `analyzeDbfFields`, `streamParseDbf`) still runs through Base44 backend functions. If the CPro data work becomes a paid deliverable, these need to move to Vercel `/api/` routes reading the same Supabase tables.
+
+The Excel export (`/excel-export`) already reads Supabase directly and is unaffected.
+
+- [ ] Port the extractors to Vercel `/api/`
+- [ ] Retire the Base44 function versions once verified
+
+### 4. Base44 published version is stale
 `rentalworld.base44.app` was last published 2026-06-03 and does not reflect current code. This URL is not part of the production path (Vercel is).

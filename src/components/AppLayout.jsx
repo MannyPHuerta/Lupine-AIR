@@ -10,7 +10,8 @@ import {
   Wrench, ClipboardList, DollarSign, Settings, ChevronDown, ChevronRight,
   Menu, Package, MapPin, Star, Shield, FileText, Zap, Globe,
   Building2, AlertTriangle, Layers, TrendingUp, UserCog, Route,
-  Receipt, HardHat, Send, ChartNoAxesCombined, Clock, LogOut, Download, Trophy, CircleHelp, Bot, Wifi, ShoppingBag, ShieldAlert, Lock
+  Receipt, HardHat, Send, ChartNoAxesCombined, Clock, LogOut, Download, Trophy, CircleHelp, Bot, Wifi, ShoppingBag, ShieldAlert, Lock,
+  FileSpreadsheet
 } from 'lucide-react';
 
 // Each top-level group maps to one of the 6 AIR modules + Admin
@@ -170,6 +171,7 @@ const navGroups = [
         description: 'Exports & system tools',
         children: [
           { label: 'Inventory Export', path: '/inventory-export', icon: FileText },
+          { label: 'Excel Export (CPro)', path: '/excel-export', icon: FileSpreadsheet },
           { label: 'Data Export / Backup', path: '/data-export', icon: Download },
           { label: 'Demo Mode Manager', path: '/demo-manager', icon: Star },
         ],
